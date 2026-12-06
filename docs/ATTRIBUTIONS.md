@@ -28,6 +28,6 @@ The repository retains earlier experiments and their notices, including [React B
 
 ## Club media and marks
 
-Real club photographs and reels collected for local review are excluded from Git pending redistribution approval. Do not assume public social posts authorize republication. Confirm creator/club permission and video music rights, and retain provenance for approved assets. AWS, VIT and club marks are subject to their respective owners' rights. The presence of a mark or portrait does not imply endorsement.
+The designated About Us media (six optimized WebP images and one muted, trimmed MP4) is included at the repository owner's request. See [source posts and asset provenance](../public/about-media/sources.json). No independent confirmation of third-party rights or blanket license is asserted; maintainers should confirm club/creator permissions. All other research imagery and recordings remain local. AWS, VIT and club marks are subject to their respective owners' rights. The presence of a mark or portrait does not imply endorsement.
 
 Before making the repository public or selecting an overall project license, review third-party obligations, brand use and club ownership with maintainers.

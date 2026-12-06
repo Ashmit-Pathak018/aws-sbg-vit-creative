@@ -46,9 +46,11 @@ Scrollbars are intentionally hidden while scrolling remains enabled. Keyboard co
 
 ## Media and content
 
-The standard build is self-contained and uses concept event posters. Real club photos and reels used in local review builds are not included until permission to redistribute them is confirmed. Do not publish social-media footage or music without the appropriate rights. Event details and later sections still need official content.
-
-The optional local `club-review` mode expects approved assets at `/club-review/`; see the media mapping in AboutManifesto.jsx. Normal production builds do not require these assets.
+The standard build includes optimized club photographs and one muted, trimmed reel in
+`public/about-media/`, used exclusively by About Us. Source posts are recorded in
+[the media manifest](public/about-media/sources.json). The Events section retains its concept posters.
+Other research media, original photos, recordings and unapproved assets remain excluded.
+Do not assume public social posts authorize republication or reuse outside this site.
 
 ## Attribution
 

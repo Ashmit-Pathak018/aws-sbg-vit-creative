@@ -11,6 +11,7 @@ screenshots/
 club-review/
 *.webm
 *.mp4
+!public/about-media/quanta.mp4
 # Local configuration and credentials
 .env
 .env.*

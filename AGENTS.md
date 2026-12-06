@@ -51,7 +51,7 @@ Before substantial visual changes, capture a baseline. Build, run the actual sit
 
 ## Assets, licensing and privacy
 
-- The normal build uses concept posters and is self-contained. The optional `club-review` build uses local club media not tracked in Git. Do not redistribute those photographs or videos until publication rights are confirmed.
+- The normal build includes the designated About media in `public/about-media/`; keep the source manifest and do not add other photographs or videos without publication approval. The Events concept posters remain unchanged.
 - Preserve all notices in `public/notices/`, including CC BY-SA 4.0 attribution for the Andy Jassy portrait derivatives and the notices for adapted particle, gallery and typography code.
 - Verify licenses before incorporating external source. Distinguish adapted code from inspiration. Do not copy unlicensed assets, invent official event details or imply endorsement.
 - Never commit credentials, session data, `.env` files, `node_modules/`, `dist/`, `dist-review/`, `_research/`, `_demo/` or `screenshots/`.

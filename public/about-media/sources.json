@@ -1,0 +1,39 @@
+[
+  {
+    "image": "/about-media/team.webp",
+    "event": "Cloud Intelligence",
+    "source": "https://www.linkedin.com/feed/update/urn:li:activity:7508243431459201025/",
+    "rights": "Club media; repository owner authorized inclusion for About. No independent third-party license verification or blanket redistribution license asserted."
+  },
+  {
+    "image": "/about-media/speaker.webp",
+    "event": "Cloud Intelligence",
+    "source": "https://www.linkedin.com/feed/update/urn:li:activity:7508243431459201025/",
+    "rights": "Club media; repository owner authorized inclusion for About. No independent third-party license verification or blanket redistribution license asserted."
+  },
+  {
+    "image": "/about-media/hackquest-team.webp",
+    "event": "HackQuest",
+    "source": "https://www.linkedin.com/feed/update/urn:li:activity:7505942104649670657/",
+    "rights": "Club media; repository owner authorized inclusion for About. No independent third-party license verification or blanket redistribution license asserted."
+  },
+  {
+    "image": "/about-media/hackquest-hall.webp",
+    "event": "HackQuest",
+    "source": "https://www.linkedin.com/feed/update/urn:li:activity:7505942104649670657/",
+    "rights": "Club media; repository owner authorized inclusion for About. No independent third-party license verification or blanket redistribution license asserted."
+  },
+  {
+    "image": "/about-media/bootcamp.webp",
+    "event": "AWS 106 Cloud Foundations Bootcamp",
+    "source": "https://www.linkedin.com/feed/update/urn:li:activity:7499304918164541441/",
+    "rights": "Club media; repository owner authorized inclusion for About. No independent third-party license verification or blanket redistribution license asserted."
+  },
+  {
+    "image": "/about-media/quanta.webp",
+    "event": "Quanta 26",
+    "source": "https://www.linkedin.com/feed/update/urn:li:activity:7483228101703802880/",
+    "rights": "Club media; repository owner authorized inclusion for About. No independent third-party license verification or blanket redistribution license asserted.",
+    "video": "/about-media/quanta.mp4"
+  }
+]
