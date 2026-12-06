@@ -6,7 +6,12 @@ import {OUTRO_SELECT_LIMIT} from './events/EventWorld'
 // Share of the hero exit spent flying the emblem's four pieces off the screen edges.
 // Events only starts opening after that, so the two never overlap.
 const EMBLEM_FLY_END=.6
+// Extra scroll at the end of the stage, in viewport heights, where the About identity screen holds
+// still while the board section wipes in over it. Keep in step with the stage heights in
+// about-manifesto.css and the board's overlap in board-showcase.css.
+const BOARD_HOLD=.6
 import AboutManifesto from './AboutManifesto'
+import BoardShowcase from './BoardShowcase'
 gsap.registerPlugin(ScrollTrigger)
 import SolidClubLogo from './SolidClubLogo'
 import OrbitalTitle from './OrbitalTitle'
@@ -27,9 +32,9 @@ export default function HeroExperience({still,transition,Boundary}){
    obs.observe(stage.current);return()=>obs.disconnect()
  },[])
  const focusEvents=useRef(false)
- const galleryDistance=host=>Math.max(1,stage.current.offsetHeight-host.clientHeight-4.2*stage.current.querySelector('.experience-pin').offsetHeight)
+ const galleryDistance=host=>{const pin=stage.current.querySelector('.experience-pin').offsetHeight;return Math.max(1,stage.current.offsetHeight-host.clientHeight-(4.2+BOARD_HOLD)*pin)}
  const seek=index=>{const host=root.current.closest('.loader-shell');if(!host)return;const distance=galleryDistance(host);host.scrollTo({top:stage.current.offsetTop+distance*(.34+.66*index/5),behavior:'instant'})}
- const go=id=>e=>{e.preventDefault();setMenu(false);const host=root.current?.closest('.loader-shell');if(id==='events'&&!still){focusEvents.current=true;host?.scrollTo({top:stage.current.offsetTop+galleryDistance(host)*.34,behavior:'smooth'});return}if(id==='about'&&!still&&host){host.scrollTo({top:stage.current.offsetTop+galleryDistance(host)+.23*4.2*stage.current.querySelector('.experience-pin').offsetHeight,behavior:'smooth'});return}const el=root.current?.querySelector('#'+id);el?.scrollIntoView({behavior:still?'instant':'smooth',block:'start'});if(id==='events'&&still)el?.focus({preventScroll:true})}
+ const go=id=>e=>{e.preventDefault();setMenu(false);const host=root.current?.closest('.loader-shell');if(id==='events'&&!still){focusEvents.current=true;host?.scrollTo({top:stage.current.offsetTop+galleryDistance(host)*.34,behavior:'smooth'});return}if(id==='about'&&!still&&host){host.scrollTo({top:stage.current.offsetTop+galleryDistance(host)+.23*4.2*stage.current.querySelector('.experience-pin').offsetHeight,behavior:'smooth'});return}const el=root.current?.querySelector('#'+id);if(id==='board'&&!still&&host&&el){host.scrollTo({top:el.getBoundingClientRect().top-host.getBoundingClientRect().top+host.scrollTop+(BOARD_HOLD+.1)*host.clientHeight,behavior:'smooth'});return}el?.scrollIntoView({behavior:still?'instant':'smooth',block:'start'});if(id==='events'&&still)el?.focus({preventScroll:true})}
  useLayoutEffect(()=>{
   const host=root.current.closest('.loader-shell'),hero=frame.current,scene=root.current.querySelector('.genome-scene'),about=root.current.querySelector('.about-manifesto')
   if(!host||!scene)return
@@ -39,7 +44,7 @@ export default function HeroExperience({still,transition,Boundary}){
   let previousHero,previousEvents
   // Layout is read once per refresh (resize, intro handoff), not on every scroll frame after style writes.
   const pin=stage.current.querySelector('.experience-pin'),dims={travel:1,distance:1,about:1}
-  function measure(){const travel=stage.current.offsetHeight-host.clientHeight,about=4.2*pin.offsetHeight;dims.travel=travel;dims.about=Math.max(1,about);dims.distance=Math.max(1,travel-about)}
+  function measure(){const travel=stage.current.offsetHeight-host.clientHeight,about=4.2*pin.offsetHeight;dims.travel=travel;dims.about=Math.max(1,about);dims.distance=Math.max(1,travel-about-BOARD_HOLD*pin.offsetHeight)}
   measure()
   function render(){
    const distance=dims.distance,position=clock.p*dims.travel,p=clamp(position/distance),a=clamp((position-distance)/dims.about),exit=clamp(p/.34),enter=clamp((exit-EMBLEM_FLY_END)/(1-EMBLEM_FLY_END)),outro=clamp(a/.12)
@@ -69,7 +74,7 @@ export default function HeroExperience({still,transition,Boundary}){
    <div className="campus-lockup" aria-label="AWS Student Builder Group at Vellore Institute of Technology"><img className="campus-club" src={club} alt="AWS SBG"/><span className="campus-cross" aria-hidden="true"/><img className="campus-vit" src="/vit-crest.png" alt="VIT crest"/></div>
    <button className="hero-menu-toggle" aria-expanded={menu} aria-controls="hero-navigation" onClick={()=>setMenu(v=>!v)}>{menu?'CLOSE':'MENU'} <span>{menu?'×':'+'}</span></button>
    <nav id="hero-navigation" className={'hero-nav '+(menu?'menu-open':'')} aria-label="Main navigation">
-    <a href="#about" onClick={go('about')}><Roll>About</Roll></a><a href="#events" onClick={go('events')}><Roll>Events</Roll></a><a href="#community" onClick={go('community')}><Roll>Community</Roll></a>
+    <a href="#about" onClick={go('about')}><Roll>About</Roll></a><a href="#events" onClick={go('events')}><Roll>Events</Roll></a><a href="#board" onClick={go('board')}><Roll>Team</Roll></a><a href="#community" onClick={go('community')}><Roll>Community</Roll></a>
     <Magnetic href="#community" onClick={go('community')} still={still} extra="nav-cta">Join us</Magnetic>
    </nav>
   </div>
@@ -88,6 +93,7 @@ export default function HeroExperience({still,transition,Boundary}){
  <EventGenome rendering={layers.events&&onScreen} still={still} progressRef={genome} onSeek={seek} entranceRef={entrance}/>
  <AboutManifesto still={still} api={aboutApi}/>
  </div></section>
+ <BoardShowcase still={still} intro={BOARD_HOLD}/>
  <section id="community" className="hero-story community-story"><div className="story-index story-rise"><span>03 / COMMUNITY</span><span>BUILD TOGETHER</span></div><h2 className="story-title story-rise">Your next<br/><em>chapter.</em></h2><div className="story-intro story-rise"><span>AWS SBG / VIT VELLORE</span><p>Connect with the community, discover what we're building and learn how to get involved.</p></div><Magnetic href="https://www.linkedin.com/company/awsbuilder-vit" still={still}>Connect with us</Magnetic><a className="story-back" href="#home" onClick={go('home')}>Back to top ↑</a><a className="story-back" href="/notices/andy-jassy.txt" target="_blank" rel="noreferrer">Portrait credit · Lisi Mezistrano Wolf / CC BY-SA 4.0 ↗</a></section>
  </main>
 }
