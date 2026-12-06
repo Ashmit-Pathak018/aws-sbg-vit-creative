@@ -1,0 +1,67 @@
+/* Gallery page: a pinned rotunda of event photos. See gallery-main.jsx and GalleryRotunda.jsx. */
+html:has(.gallery-page){background:#07080a;color:#e9e4d9;color-scheme:dark;scrollbar-width:none}
+html:has(.gallery-page)::-webkit-scrollbar{display:none}
+.gallery-page{font-family:Arial,Helvetica,sans-serif;--p:0}
+.gallery-header{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;pointer-events:none;transition:opacity .4s}
+.gallery-open .gallery-header{opacity:0}
+.gallery-header a{pointer-events:auto;color:#f3eee5;text-decoration:none;font:11px Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 10px #000}
+.gallery-open .gallery-header a{pointer-events:none}
+.gallery-home{display:flex;align-items:center;gap:12px}
+.gallery-home i{font-style:normal;opacity:.5;margin:0 2px}
+.gallery-header nav{display:flex;gap:26px}
+.gallery-header nav a{padding:8px 0;border-bottom:1px solid transparent}
+.gallery-header nav a[aria-current],.gallery-header nav a:hover{border-color:currentColor}
+.gallery-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:34px 4vw 40px;background:#0e0e0e;border-top:1px solid #2b2823;font:11px Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:#a39b8c}
+.gallery-footer a{color:#f3eee5;text-decoration:none}
+.gallery-footer a:hover{color:#ff9900}
+.gallery-page :is(a,button):focus-visible{outline:2px solid #ff9900;outline-offset:4px}
+
+.gallery-track{position:relative;height:620svh}
+.gallery-pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;background:#07080a}
+.gallery-webgl{position:absolute!important;inset:0;width:100%!important;height:100%!important}
+/* Title over the mouth of the well; it clears as the fall begins. */
+.gallery-intro{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;pointer-events:none;opacity:calc(1 - var(--p)*11);transform:scale(calc(1 + var(--p)*1.4))}
+.gallery-intro p{margin:0;font:11px Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:#f3eee5;text-shadow:0 1px 14px #000,0 0 30px #000}
+.gallery-intro h1{margin:0;font-size:clamp(64px,15vw,230px);font-weight:800;line-height:.85;letter-spacing:-.06em;color:#f3eee5;text-shadow:0 6px 60px #000c,0 0 120px #0009}
+.gallery-intro h1 span{color:#ff9900}
+.gallery-hint{position:absolute;z-index:2;left:4vw;bottom:max(30px,5svh);margin:0;font:11px Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#f3eee5;text-shadow:0 1px 10px #000;opacity:0;transition:opacity .5s;pointer-events:none}
+.gallery-landed:not(.gallery-open) .gallery-hint{opacity:.9}
+.gallery-hint .hint-touch{display:none}
+@media(hover:none){.gallery-hint .hint-desktop{display:none}.gallery-hint .hint-touch{display:inline}}
+
+/* A photo off the wall: caption, flip controls, and a click-anywhere backdrop to hang it back. */
+.gallery-viewer{position:absolute;z-index:5;inset:0;animation:gallery-in .5s .45s both}
+@keyframes gallery-in{from{opacity:0}to{opacity:1}}
+.gallery-backdrop{position:absolute;inset:0;border:0;padding:0;background:none;cursor:zoom-out}
+.gallery-caption{position:absolute;left:4vw;bottom:max(34px,6svh);margin:0;display:flex;align-items:center;gap:12px;font:11px Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#a59d90;pointer-events:none}
+.gallery-caption b{font:italic 400 34px/1 Georgia,serif;letter-spacing:0;color:#f3eee5}
+.gallery-caption i{width:42px;height:1px;background:#6a6358}
+.gallery-caption span{margin-left:14px;color:#d3a66d}
+.gallery-controls{position:absolute;right:4vw;bottom:max(30px,5svh);display:flex;align-items:center;gap:10px}
+.gallery-controls button,.gallery-turn button{min-width:46px;height:46px;padding:0 16px;border:1px solid #f3eee566;border-radius:999px;background:#0b0c0ecc;color:#f3eee5;font:12px Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.gallery-controls button:hover,.gallery-turn button:hover{background:#ff9900;border-color:#ff9900;color:#0b0c0e}
+.gallery-turn{position:absolute;z-index:3;right:4vw;bottom:max(30px,5svh);display:flex;align-items:center;gap:12px;font:11px Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#f3eee5}
+
+@media(max-width:700px){
+ .gallery-header{padding:14px 5vw}
+ .gallery-home span{display:none}
+ .gallery-header nav{gap:18px}
+ .gallery-hint{left:5vw;right:5vw;text-align:center}
+ .gallery-caption{left:5vw;bottom:max(96px,13svh)}
+ .gallery-caption span{display:none}
+ .gallery-controls{left:5vw;right:5vw;justify-content:space-between}
+}
+
+/* Reduced motion: no fall, just the rotunda at rest with buttons to turn the wall. */
+.gallery-still .gallery-track{height:100svh}
+.gallery-still .gallery-intro{inset:74px auto auto 4vw;display:block;text-align:left;opacity:1;transform:none}
+.gallery-still .gallery-intro h1{font-size:clamp(34px,5vw,64px)}
+.gallery-still .gallery-intro p{display:none}
+.gallery-still .gallery-viewer{animation:none}
+
+/* No WebGL: every photo in a plain grid. */
+.gallery-flat{padding:110px 4vw 70px}
+.gallery-flat h1{margin:0 0 34px;font-size:clamp(48px,9vw,120px);font-weight:800;letter-spacing:-.06em;line-height:.9}
+.gallery-flat h1 span{color:#ff9900}
+.gallery-flat ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.gallery-flat img{display:block;width:100%;height:auto}

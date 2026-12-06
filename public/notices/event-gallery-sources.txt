@@ -11,7 +11,7 @@ Commit: 28190e0920df887f069524c3863db397af34c1c8
 MIT license; full original notice included in codrops-depth-gallery-license.txt.
 Atmospheric background fragment shader reused; palette, uniforms, and scroll velocity integration adapted for AWS SBG.
 
-Events rotunda (src/events/RotundaScene.jsx)
+Gallery rotunda (src/GalleryRotunda.jsx)
 The layout idea (a well of screens, a fall down the shaft, a lone watching figure, pulling a screen off the wall) follows the public preview of Scrolltide's "The Rotunda" template, https://www.scrolltide.co/templates/rotunda. It is an independent implementation: no code, prompt, media or branding from that template is used. Its curve-to-flat tile follows the StudioDialect approach credited above.
 
 Additional references inspected (no source files incorporated):
