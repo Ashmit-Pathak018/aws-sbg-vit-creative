@@ -2,6 +2,7 @@ import React,{useEffect,useLayoutEffect,useRef,useState} from 'react'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import EventGenome from './EventGenome'
+import {OUTRO_SELECT_LIMIT} from './events/EventWorld'
 import AboutManifesto from './AboutManifesto'
 gsap.registerPlugin(ScrollTrigger)
 import SolidClubLogo from './SolidClubLogo'
@@ -33,8 +34,12 @@ export default function HeroExperience({still,transition,Boundary}){
   const clock={p:0},clamp=gsap.utils.clamp(0,1)
   const chrome=hero.querySelectorAll('.hero-header,.hero-bottom'),rails=hero.querySelectorAll('.vertical-rail'),hint=scene.querySelector('.genome-copy')
   let previousHero,previousEvents
+  // Layout is read once per refresh (resize, intro handoff), not on every scroll frame after style writes.
+  const pin=stage.current.querySelector('.experience-pin'),dims={travel:1,distance:1,about:1}
+  function measure(){const travel=stage.current.offsetHeight-host.clientHeight,about=4.2*pin.offsetHeight;dims.travel=travel;dims.about=Math.max(1,about);dims.distance=Math.max(1,travel-about)}
+  measure()
   function render(){
-   const distance=galleryDistance(host),position=clock.p*(stage.current.offsetHeight-host.clientHeight),p=clamp(position/distance),a=clamp((position-distance)/(4.2*stage.current.querySelector('.experience-pin').offsetHeight)),exit=clamp(p/.34),enter=clamp((exit-.24)/.76),outro=clamp(a/.12)
+   const distance=dims.distance,position=clock.p*dims.travel,p=clamp(position/distance),a=clamp((position-distance)/dims.about),exit=clamp(p/.34),enter=clamp((exit-.24)/.76),outro=clamp(a/.12)
    const visibleHero=exit<.999,visibleEvents=enter>.005&&a<.22
    if(visibleHero!==previousHero||visibleEvents!==previousEvents){previousHero=visibleHero;previousEvents=visibleEvents;setLayers({hero:visibleHero,events:visibleEvents})}
    motion.current.scroll=exit;entrance.current=enter;genome.current.index=clamp((p-.34)/.66)*5;genome.current.outro=outro;scene.style.setProperty('--archive-outro',outro)
@@ -42,11 +47,12 @@ export default function HeroExperience({still,transition,Boundary}){
    gsap.set(chrome,{opacity:1-clamp(exit*1.7),y:-exit*25}); gsap.set(rails,{opacity:1-clamp(exit*1.7)}); title.current.style.opacity=1-clamp((exit-.06)/.59)
    gsap.set(scene,{autoAlpha:enter>.005&&a<.23?1-clamp((a-.18)/.05):0,scale:1});const reveal=clamp((a-.12)/.085);gsap.set(about,{autoAlpha:reveal});about.inert=a<.18;about.style.pointerEvents=a>=.18?'auto':'none';aboutApi.current?.(a);scene.style.maskImage=enter>=.999?'none':'radial-gradient(circle at 50% 50%, #000 '+Math.max(0,enter*138-14)+'%, transparent '+Math.max(.01,enter*138)+'%)'
    const copy=clamp((enter-.94)/.06); gsap.set(hint,{y:28*(1-copy),opacity:copy}); const dock=gsap.utils.clamp(0,1,(enter-.85)/.15); scene.style.setProperty('--title-dock',dock*dock*(3-2*dock));
-   hero.inert=exit>.7;scene.inert=enter<.999||outro>.005;scene.style.pointerEvents=enter>=.999&&outro<=.005?'auto':'none'
+   const selectable=enter>=.999&&outro<OUTRO_SELECT_LIMIT
+   hero.inert=exit>.7;scene.inert=!selectable;scene.style.pointerEvents=selectable?'auto':'none'
    hero.style.visibility=exit>=.999?'hidden':'visible'
    if(focusEvents.current&&!scene.inert){focusEvents.current=false;scene.focus({preventScroll:true})}
   }
-  const tween=gsap.to(clock,{p:1,ease:'none',onUpdate:render,scrollTrigger:{trigger:stage.current,scroller:host,start:'top top',end:'bottom bottom',scrub:.55,invalidateOnRefresh:true}})
+  const tween=gsap.to(clock,{p:1,ease:'none',onUpdate:render,scrollTrigger:{trigger:stage.current,scroller:host,start:'top top',end:'bottom bottom',scrub:.55,invalidateOnRefresh:true,onRefresh:()=>{measure();render()}}})
   render();return()=>{tween.scrollTrigger?.kill();tween.kill();hero.inert=false;scene.inert=false;about.inert=false;genome.current.outro=0;gsap.set([hero,scene,about],{clearProps:'visibility,opacity,transform,pointerEvents'})}
  },[still])
  useEffect(()=>{if(!transition){ScrollTrigger.refresh()}},[transition])

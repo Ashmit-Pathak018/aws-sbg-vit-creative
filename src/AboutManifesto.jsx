@@ -17,7 +17,7 @@ const montage=review?photoTiles:events
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x))
 const ramp=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)}
 const mix=(a,b,t)=>a+(b-a)*t
-function Letters({word,trail=false}){return <span className="about-letters" aria-hidden="true">{Array.from(word).map((c,i)=><span className="about-letter" key={i}>{trail&&c!==' '&&<><span className="type-echo echo-back">{c}</span><span className="type-echo echo-front">{c}</span></>}{c===' '?'\u00a0':c}</span>)}</span>}
+function Letters({word,trail=false}){return <span className="about-letters" aria-hidden="true">{Array.from(word).map((c,i)=><span className="about-letter" key={i}>{trail&&c!==' '&&<><span className="type-echo echo-back" data-char={c}/><span className="type-echo echo-front" data-char={c}/></>}{c===' '?'\u00a0':c}</span>)}</span>}
 function MediaPortal({clip,still}){
  return <div className="about-window about-panel" aria-hidden="true">
   <svg className="about-window-svg" width="0" height="0" aria-hidden="true"><defs>
