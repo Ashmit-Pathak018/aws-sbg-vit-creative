@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="#ff9900"><path id="edge" d="M200 0H300V100H400V0H500V100H600V0H700V200H200Z"/><use href="#edge" transform="rotate(90 450 450)"/><use href="#edge" transform="rotate(180 450 450)"/><use href="#edge" transform="rotate(270 450 450)"/></svg>

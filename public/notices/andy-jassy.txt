@@ -1,0 +1,5 @@
+Andy Jassy.jpg — Lisi Mezistrano Wolf, photograph dated September 1, 2021.
+Source and license: https://commons.wikimedia.org/wiki/File:Andy_Jassy.jpg
+Identical portrait downloaded from Amazon Press Center: https://assets.aboutamazon.com/98/c6/2fc15222437b95b9968017a629b1/andy-jassy-headshot.jpg
+License: Creative Commons Attribution-ShareAlike 4.0 International https://creativecommons.org/licenses/by-sa/4.0/
+Changes: cropped, background masked, converted to monochrome, contrast adjusted, and sampled as an animated particle portrait. The adapted portrait mask and derived particle portrait data are distributed under CC BY-SA 4.0. This does not imply endorsement by the photographer or subject.

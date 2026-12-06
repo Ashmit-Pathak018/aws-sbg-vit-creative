@@ -1,0 +1,123 @@
+/* A shared sticky viewport stages both scenes. */
+.hero-experience .hero-scroll-stage{height:390svh}
+.experience-pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.experience-pin .hero-frame.loader-destination{position:absolute;inset:0;height:100%;width:100%}
+.genome-scene{position:absolute;inset:0;z-index:8;overflow:hidden;isolation:isolate;color:#f0ece7;background:radial-gradient(ellipse at 71% 51%,#1b1729 0%,#101014 44%,#0b0c0e 78%);opacity:0;visibility:hidden;pointer-events:none}
+.genome-grid{position:absolute;inset:0;background:linear-gradient(90deg,#bca0ff0a 1px,transparent 1px),linear-gradient(#bca0ff0a 1px,transparent 1px);background-size:8.333vw 12.5vh;mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
+.genome-top,.genome-footer{position:absolute;left:4.4vw;right:4.4vw;display:flex;justify-content:space-between;align-items:center;font:10px/1.4 Consolas,monospace;letter-spacing:.14em;color:#9e98ab;z-index:4}
+.genome-top{top:4.5vh;padding-bottom:14px;border-bottom:1px solid #a58bc52d}
+.genome-footer{bottom:4vh;padding-top:14px;border-top:1px solid #a58bc52d}
+.genome-footer span:last-child{color:#e6b37b}
+.genome-copy{position:absolute;left:4.4vw;top:50%;transform:translateY(-50%);width:34%;z-index:4;pointer-events:none}
+.genome-kicker{display:block;color:#ffae52;font:11px/1.5 Consolas,monospace;letter-spacing:.17em}
+.genome-copy h2{font-size:clamp(54px,7.5vw,122px);font-weight:600;line-height:.89;letter-spacing:-.086em;margin:24px 0;color:#eee8df}
+.genome-copy h2 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.085em;color:#c6a8ff}
+.genome-copy p{font-size:clamp(14px,1.3vw,20px);line-height:1.45;letter-spacing:-.02em;color:#a9a3b2;margin:24px 0 35px}
+.genome-counter{font:13px/1 Consolas,monospace;color:#9b93a5;display:flex;align-items:baseline;gap:9px}
+.genome-counter strong{font:500 clamp(44px,5vw,76px)/1 Arial,sans-serif;letter-spacing:-.075em;color:#e6dbfc}
+.genome-index{display:flex;gap:6px;margin:16px 0 14px;pointer-events:auto}
+.hero-experience .genome-index button{font:10px Consolas,monospace;display:grid;place-items:center;width:32px;height:30px;border:1px solid #a78bc83b;color:#a59ab6;transition:border-color .25s,color .25s,background .25s}
+.hero-experience .genome-index button[aria-pressed=true]{color:#ffb969;border-color:#ff9900;background:#ff990012}
+.hero-experience .genome-index button:hover{border-color:#c6a8ff;color:#e4d8ff}
+.genome-help{font:9px Consolas,monospace;letter-spacing:.12em;color:#77717e}
+.genome-visual{position:absolute;inset:7% 3% 7% 30%;overflow:hidden;cursor:grab;touch-action:pan-y;z-index:3;mask-image:linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent)}
+.genome-visual:active{cursor:grabbing}
+.genome-strands{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;filter:drop-shadow(0 0 9px #a88aff55)}
+.hero-experience .genome-card{position:absolute;width:clamp(140px,23vw,330px);padding:0;display:block;aspect-ratio:1.6;background:#1b1526;border:1px solid #af9acd82;box-shadow:0 15px 42px #0009;transform-origin:center;cursor:pointer;will-change:transform,opacity;overflow:hidden;text-align:left}
+.genome-card img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;transition:filter .35s}
+.genome-card:hover img,.genome-card:focus-visible img{filter:brightness(1.22)}
+.hero-experience .genome-card:focus-visible{outline:2px solid #ff9900;outline-offset:4px}
+.genome-card-index{position:absolute;bottom:8px;left:11px;color:#e8dfff;font:9px Consolas,monospace;letter-spacing:.06em;background:#110e17b8;padding:4px 6px}
+.genome-card-arrow{position:absolute;right:9px;bottom:8px;width:27px;height:27px;border:1px solid #c6a8ff66;display:grid;place-items:center;font:18px Arial;color:#ffbc71;background:#0c0d11ce}
+.genome-dialog{position:fixed;inset:0;width:min(1060px,91vw);max-height:90dvh;max-width:none;padding:0;border:1px solid #bca0ff55;background:#121116;color:#ede8e0;margin:auto;overflow:visible;box-shadow:0 40px 120px #000b}
+.genome-dialog::backdrop{background:#09090ed9;backdrop-filter:blur(8px)}
+.genome-detail{display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch;min-height:355px}
+.genome-detail-image{position:relative;z-index:2;width:100%;height:100%;min-height:355px;object-fit:cover;background:#16121f}
+.genome-detail-copy{position:relative;padding:42px 32px 30px}
+.genome-detail-copy h3{font-size:clamp(30px,4vw,56px);line-height:.98;letter-spacing:-.065em;margin:23px 0}
+.genome-detail-copy p{font-size:15px;line-height:1.55;color:#b2aab9;max-width:330px}
+.genome-detail-copy dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid #c6a8ff28;padding-top:16px;margin:22px 0}
+.genome-detail-copy dt{font:9px Consolas,monospace;color:#c6a8ff;letter-spacing:.09em}
+.genome-detail-copy dd{margin:6px 0 0;font-size:13px;color:#ccc5cf}
+.hero-experience .genome-close{position:absolute;right:12px;top:9px;font-size:30px;line-height:1;padding:4px 8px;color:#ddd}
+.hero-experience .genome-return{font-size:12px;color:#ffb765;border-bottom:1px solid #ff990066;padding:8px 0}
+@media(max-width:850px){.genome-copy{width:39%}.genome-visual{left:33%;right:0}.genome-copy h2{font-size:clamp(45px,8vw,72px)}.hero-experience .genome-card{width:clamp(135px,28vw,260px)}}
+@media(max-width:700px){.hero-experience .hero-scroll-stage{height:350svh}.genome-top,.genome-footer{left:5vw;right:5vw;font-size:8px;letter-spacing:.07em}.genome-copy{top:10%;transform:none;left:5vw;width:90%;display:grid;grid-template-columns:1fr auto;gap:5px 15px;align-items:end}.genome-kicker{font-size:9px}.genome-copy .genome-kicker{grid-column:1/-1}.genome-copy h2{font-size:clamp(42px,12vw,72px);margin:7px 0;line-height:.87}.genome-copy p{display:none}.genome-counter{justify-self:end;grid-column:2;grid-row:2}.genome-counter strong{font-size:40px}.genome-index{margin:8px 0;grid-column:1/-1}.genome-help{display:none}.genome-visual{inset:31% 0 7%}.hero-experience .genome-card{width:min(51vw,220px)}.genome-dialog{width:92vw;max-height:88dvh;overflow:auto}.genome-detail{grid-template-columns:1fr}.genome-detail-image{min-height:0;aspect-ratio:1.6;max-height:32vh}.genome-detail-copy{padding:24px 20px}.genome-detail-copy h3{margin:16px 0}.genome-footer{bottom:3vh}}
+@media(prefers-reduced-motion:reduce){.hero-experience .hero-scroll-stage{height:auto}.experience-pin{position:relative;height:auto;overflow:visible}.experience-pin .hero-frame.loader-destination{position:relative;height:100svh}.genome-scene{position:relative;height:100svh;opacity:1;visibility:visible;pointer-events:auto}}
+.genome-detail-image{object-fit:contain} .genome-copy{will-change:transform,opacity}
+
+/* V2: full-screen, real WebGL exhibition, not a split-layout DOM carousel. */
+.genome-v2{background:#0b0c0e}
+.genome-v2 .genome-visual{inset:0;mask-image:none;z-index:0;touch-action:pan-y;cursor:grab;overflow:hidden}
+.genome-v2 .genome-webgl{position:absolute!important;inset:0;width:100%!important;height:100%!important}
+.genome-v2 .genome-top{top:4.5vh;left:4.4vw;right:4.4vw;align-items:start;border:0;padding:0;pointer-events:none;z-index:4}
+.genome-v2 .genome-top h2{font:800 clamp(44px,8vw,116px)/.86 Arial,sans-serif;letter-spacing:-.085em;margin:12px 0 0;color:#e8e0ef}
+.genome-v2 .genome-top h2 span{color:#ff9900;font:inherit}
+.genome-archive-id{text-align:right;line-height:1.6}
+.genome-v2 .genome-copy{top:auto;bottom:10vh;left:4.4vw;width:min(30vw,340px);transform:none;pointer-events:auto;z-index:5}
+.genome-v2 .genome-current{margin:10px 0 16px;overflow:hidden;font:600 clamp(24px,3vw,48px)/.95 Arial,sans-serif;letter-spacing:-.06em;color:#eae3ef}
+.genome-current span{display:block;animation:genome-label .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes genome-label{from{opacity:0;transform:translateY(115%)}to{opacity:1;transform:none}}
+.hero-experience .genome-open{padding:12px 0;border-bottom:1px solid #d6bfff65;font:12px Arial,sans-serif;color:#e6d9f9;display:flex;gap:25px;align-items:center}
+.genome-open span{color:#ffad50;font-size:19px}
+.genome-navigation{position:absolute;right:4.4vw;bottom:10vh;z-index:5;display:flex;flex-direction:column;align-items:flex-end}
+.genome-v2 .genome-counter strong{font-size:clamp(46px,6vw,90px)}
+.genome-v2 .genome-index{gap:4px;margin:12px 0}
+.genome-v2 .genome-index button{width:28px;height:28px}
+.genome-step{display:flex;gap:10px}
+.hero-experience .genome-step button{display:grid;place-items:center;width:38px;height:38px;border:1px solid #bca0ff55;border-radius:50%;color:#f2e9ff;font-size:20px;transition:background .25s}
+.hero-experience .genome-step button:hover{background:#bca0ff22}
+.hero-experience .genome-step button:disabled{opacity:.22;cursor:default}
+.genome-v2 .genome-footer{border-top:1px solid #c6a8ff26;pointer-events:none}
+.genome-crosshair{position:absolute;left:50%;top:50%;width:min(43vw,66vh);height:48vh;transform:translate(-50%,-50%);pointer-events:none;z-index:1;opacity:.26}
+.genome-crosshair i{position:absolute;width:11px;height:11px;border:solid #e0cbff;border-width:1px 0 0 1px}
+.genome-crosshair i:nth-child(2){right:0;transform:rotate(90deg)}.genome-crosshair i:nth-child(3){right:0;bottom:0;transform:rotate(180deg)}.genome-crosshair i:nth-child(4){bottom:0;transform:rotate(270deg)}
+.genome-v2 .genome-detail-image{object-fit:contain}
+.genome-fallback{display:grid;place-items:center;height:100%;font:14px Arial;color:#ded3e7;text-align:center;padding:20px}
+@media(max-width:700px){.genome-v2 .genome-top{top:4vh;left:5vw;right:5vw}.genome-v2 .genome-top h2{font-size:15vw}.genome-v2 .genome-copy{display:block;left:5vw;bottom:10vh;width:49vw}.genome-v2 .genome-current{font-size:clamp(22px,6vw,30px);margin:7px 0}.genome-v2 .genome-kicker{font-size:8px;letter-spacing:.05em}.genome-navigation{right:5vw;bottom:10vh}.genome-v2 .genome-counter strong{font-size:43px}.genome-v2 .genome-index{gap:2px;margin:7px 0}.genome-v2 .genome-index button{width:21px;height:26px;font-size:9px}.hero-experience .genome-step button{width:30px;height:30px;font-size:17px}.genome-crosshair{width:86vw;height:33vh}.genome-v2 .genome-footer{font-size:7px;bottom:3vh}.hero-experience .genome-open{font-size:10px;padding:6px 0;gap:12px}}
+@media(prefers-reduced-motion:reduce){.genome-current span{animation:none}}
+
+/* V3.3: remove dashboard chrome; only the scene and its active event remain. */
+.genome-v33 .genome-top{opacity:1;visibility:visible}
+.genome-v33 .genome-top>div>span,.genome-v33 .genome-archive-id{opacity:var(--title-dock,0)}
+.genome-v33 .genome-docked-title{opacity:var(--title-dock,0);background:linear-gradient(180deg,#f0e9ff,#d2baff 58%,#9569ed);background-clip:text;-webkit-background-clip:text;color:transparent}
+.genome-v33 .genome-docked-title span{background:none;color:#ff9900}
+.genome-v33 .genome-copy{bottom:7vh}
+.genome-v33:focus{outline:none}
+.genome-v33:focus-visible{outline:1px solid #c6a8ff66;outline-offset:-4px}
+.genome-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:700px){.genome-v33 .genome-copy{bottom:6vh;width:75vw}}
+@media(prefers-reduced-motion:reduce){.genome-v33{--title-dock:1!important}}
+.genome-v33 .genome-top h2.genome-docked-title{color:transparent}.genome-v33 .genome-top h2.genome-docked-title span{color:#ff9900}
+
+/* V3.4: the detail view is part of the existing 3D scene, not a modal. */
+.genome-v34{--event-focus:0}
+.genome-browse-chrome{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:calc(1 - min(1,var(--event-focus)*2.7));transform:translateY(calc(-15px * var(--event-focus)))}
+.event-is-open .genome-browse-chrome,.event-is-open .genome-browse-chrome *{pointer-events:none!important}
+.event-is-open .genome-visual{cursor:default}
+.event-world{position:absolute;inset:0;z-index:7;pointer-events:none;visibility:hidden;color:#ece6f1}
+.hero-experience .event-back{position:absolute;top:5vh;left:5vw;display:flex;align-items:center;gap:12px;pointer-events:auto;font:13px Arial,sans-serif;color:#e6d9f9;padding:8px 0;letter-spacing:.01em}
+.event-back span{display:grid;place-items:center;width:35px;height:35px;border:1px solid #c6a8ff65;border-radius:50%;font-size:20px;color:#ffb45a;transition:background .25s,transform .25s}
+.event-back:hover span{background:#ff990022;transform:translateX(-3px)}
+.event-world-copy{position:absolute;left:55%;right:5vw;top:48%;transform:translateY(-50%);max-height:75vh;overflow:auto;pointer-events:auto;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-y}
+.event-world-kicker{font:11px Consolas,monospace;letter-spacing:.16em;color:#ffae58}
+.event-world-copy h3{font:700 clamp(38px,5.1vw,88px)/.94 Arial,Helvetica,sans-serif;letter-spacing:-.065em;margin:20px 0 25px;color:#eae1f4;display:flex;flex-wrap:wrap;column-gap:.19em;row-gap:.05em}
+.event-detail-word{display:inline-block;overflow:hidden;perspective:400px;padding-bottom:.08em}
+.event-detail-letter{display:inline-block;transform-origin:center bottom}
+.event-world-copy p{font:clamp(14px,1.35vw,20px)/1.55 Arial,sans-serif;max-width:520px;color:#b7adbf;margin:0 0 27px}
+.event-world-meta{display:grid;grid-template-columns:1fr 1fr;gap:20px 23px;margin:0;padding:0}
+.event-world-meta>div{border-top:1px solid #bca0ff38;padding-top:12px}
+.event-world-meta dt{font:10px Consolas,monospace;color:#c6a8ff;letter-spacing:.12em}
+.event-world-meta dd{margin:7px 0 0;color:#d4c9dc;font:14px Arial,sans-serif}
+.event-world-mark{position:absolute;right:5vw;bottom:5vh;color:#9e91ab;letter-spacing:.12em;font:10px Consolas,monospace}
+.genome-v34 .genome-fallback img{position:absolute;left:5%;top:48%;transform:translateY(-50%);width:43%;height:auto}
+@media(max-width:700px){.hero-experience .event-back{top:2.4vh;left:6vw;font-size:12px}.event-back span{width:30px;height:30px}.event-world-copy{left:6vw;right:6vw;top:49%;bottom:6vh;max-height:none;transform:none}.event-world-copy h3{font-size:clamp(30px,8.8vw,48px);margin:12px 0 14px}.event-world-copy p{font-size:13px;margin-bottom:17px}.event-world-meta{gap:12px 17px}.event-world-meta>div{padding-top:9px}.event-world-meta dd{font-size:12px}.event-world-mark{display:none}.genome-v34 .genome-fallback img{width:88%;left:6%;top:28.5%}}
+@media(prefers-reduced-motion:reduce){.genome-browse-chrome{transform:none}.event-detail-letter{transform:none}}
+/* Quiet interaction affordance, preserving the keyboard-accessible event action. */
+.genome-v34 .genome-copy.genome-hint{left:4.4vw;bottom:4.5vh;width:auto;max-width:90%;pointer-events:auto}
+.hero-experience .genome-image-hint{display:inline-block;background:none;border:0;padding:8px 0;color:#f4f0f6;font:400 12px/1.4 Arial,sans-serif;letter-spacing:.035em;text-align:left;opacity:.85;transition:opacity .25s}
+.hero-experience .genome-image-hint:hover,.hero-experience .genome-image-hint:focus-visible{opacity:1}
+.hero-experience .genome-image-hint:focus-visible{outline:1px solid #c6a8ff;outline-offset:5px}
+@media(max-width:700px){.genome-v34 .genome-copy.genome-hint{left:6vw;bottom:4vh}.hero-experience .genome-image-hint{font-size:11px}}
+
+.event-world:focus{outline:none}.event-flat-poster{position:absolute;inset:25% 25%;background:none;border:0}.event-flat-poster img{width:100%;height:100%;object-fit:contain}.event-is-open .event-flat-poster{inset:20% 52% 20% 5%;pointer-events:none}@media(max-width:700px){.event-flat-poster{inset:24% 6%}.event-is-open .event-flat-poster{inset:9% 6% 52%}}

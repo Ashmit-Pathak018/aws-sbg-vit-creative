@@ -1,0 +1,17 @@
+import {chromium} from 'playwright-core';
+import {mkdir} from 'node:fs/promises';
+await mkdir('screenshots',{recursive:true});
+const browser=await chromium.launch({channel:'msedge',headless:true,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,300))});
+await page.goto('http://127.0.0.1:4208/',{waitUntil:'networkidle'});await page.waitForTimeout(3000);
+await page.screenshot({path:'screenshots/01-cloud.png'});
+console.log('HERO',await page.locator('.ex-hero h1').innerText(),'canvas',await page.locator('canvas').count());
+await page.getByRole('button',{name:'Release the cloud'}).click();await page.waitForTimeout(1900);
+console.log('REVEAL',await page.locator('.ex-hero h1').innerText());await page.screenshot({path:'screenshots/02-logo.png'});
+await page.locator('#gallery').scrollIntoViewIfNeeded();await page.evaluate(()=>window.scrollTo({top:document.querySelector('#gallery').offsetTop+500,behavior:'instant'}));await page.waitForTimeout(1800);
+await page.screenshot({path:'screenshots/03-helix.png'});console.log('GALLERY',await page.locator('.ex-gallery-visual canvas').count(),await page.locator('#rotate-helix').inputValue());
+await page.getByRole('button',{name:'Next session'}).click();console.log('SELECTION',await page.locator('.ex-selection h3').innerText());await page.locator('#rotate-helix').fill('80');await page.waitForTimeout(500);console.log('ROTATE',await page.locator('#rotate-helix').inputValue());
+const mobile=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,reducedMotion:'reduce',isMobile:true,hasTouch:true});
+mobile.on('pageerror',e=>errors.push(e.message));await mobile.goto('http://127.0.0.1:4208/',{waitUntil:'networkidle'});await mobile.waitForTimeout(500);await mobile.screenshot({path:'screenshots/04-mobile.png'});await mobile.getByRole('button',{name:'SKIP INTRO'}).click();console.log('MOBILE',await mobile.locator('.ex-hero h1').innerText(),await mobile.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth})));
+console.log('ERRORS',JSON.stringify(errors));await browser.close();

@@ -1,0 +1,57 @@
+/* V4 — one editorial stage with three interchangeable worlds. */
+.philosophy-v4{padding:5.5vh 5vw 4.5vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:2.5vh;background:#0b0c0e}
+.world-visual{position:relative;min-height:0;isolation:isolate;overflow:hidden;--world-x:0px;--world-y:0px}
+.world-state{position:absolute;inset:0;visibility:hidden;opacity:0;background:#0b0c0e;isolation:isolate;overflow:hidden}
+.world-state[aria-hidden=false]{visibility:visible;opacity:1}
+.world-photo-area{position:absolute;inset:3% 0 3% 37%;isolation:isolate}
+.world-photo-frame{position:absolute;inset:0 0 0 0;overflow:hidden;background:#191620}
+.world-primary{display:block;width:100%;height:100%;object-fit:cover;object-position:center 43%;filter:saturate(.85) brightness(.88);transform-origin:center}
+.world-secondary{position:absolute;right:5%;bottom:5%;width:27%;height:31%;padding:3px;background:var(--world-accent);box-shadow:0 14px 45px #0009;z-index:2}
+.world-secondary img{display:block;width:100%;height:100%;object-fit:cover;transform:translate3d(calc(var(--world-x)*.3),calc(var(--world-y)*.3),0);transition:transform .28s ease-out}
+.world-photo-shade{position:absolute;inset:0;background:linear-gradient(90deg,#0b0c0e 0%,#0b0c0e55 26%,transparent 67%),linear-gradient(0deg,#0b0c0e80,transparent 45%);pointer-events:none}
+.world-diagram{position:absolute;top:7%;right:5%;width:clamp(80px,12vw,175px);height:auto;z-index:2;stroke:var(--world-accent);stroke-width:.8;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px #000);transform-origin:50% 50%;background:#0b0c0e65;backdrop-filter:blur(5px)}
+.diagram-point{fill:var(--world-accent);stroke:none}
+.diagram-trace{stroke-width:1.2}
+.diagram-scan{stroke-width:1.2;opacity:.65;animation:world-scan 3s ease-in-out infinite alternate}
+.diagram-block{transform-box:fill-box;transform-origin:center;animation:world-block 2.6s ease-in-out infinite;animation-delay:calc(var(--layer)*-.35s)}
+.diagram-connect .diagram-point{animation:world-pulse 2s ease-in-out infinite;animation-delay:calc(var(--layer)*-.23s)}
+.world-state[aria-hidden=true] svg *{animation-play-state:paused}
+.philosophy-v4[inert] svg *{animation-play-state:paused}
+@keyframes world-scan{from{transform:translateY(-40px)}to{transform:translateY(40px)}}
+@keyframes world-block{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes world-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.world-image-index{position:absolute;right:5%;bottom:1%;z-index:3;color:#fff;font:9px/1.4 Consolas,monospace;letter-spacing:.13em;text-shadow:0 1px 4px #000}
+.world-content{position:relative;z-index:4;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;pointer-events:none}
+.world-index{display:flex;align-items:center;gap:9px;font:11px/1.5 Consolas,monospace;letter-spacing:.15em;color:var(--world-accent);margin-bottom:2vh}
+.world-index i{width:7px;height:7px;background:var(--world-accent)}
+.world-title{font:900 min(14vw,24vh)/.85 Arial,Helvetica,sans-serif;letter-spacing:-.075em;color:var(--world-accent);margin:0 0 3vh;white-space:nowrap;perspective:900px;filter:drop-shadow(0 5px 25px #0006)}
+.world-glyph{display:inline-block;transform-origin:50% 100%}
+.world-copy{max-width:min(31vw,440px);text-shadow:0 2px 10px #0b0c0e}
+.world-caption{font:600 clamp(17px,1.9vw,29px)/1.2 Arial,sans-serif;color:#eee9e3;margin:0 0 1.4vh}
+.world-description{font:400 clamp(14px,1.3vw,19px)/1.5 Arial,sans-serif;color:#cbc2d0;margin:0}
+.world-footer{display:flex;align-items:flex-end;gap:3vw;justify-content:space-between}
+.world-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(74%,930px);gap:clamp(10px,2.5vw,35px)}
+.hero-experience .world-tabs button{position:relative;display:flex;align-items:baseline;gap:9px;padding:1.5vh 0 .7vh;text-align:left;border-top:1px solid #726778;color:#9c91a8;font:700 clamp(16px,2.1vw,29px)/1 Arial,sans-serif;letter-spacing:-.035em;transition:color .3s,border-color .3s;white-space:nowrap}
+.world-tabs button span{font:10px Consolas,monospace;letter-spacing:0;color:#a19aaa}
+.world-tabs button b{margin-left:auto;font:16px Arial,sans-serif;opacity:.5}
+.hero-experience .world-tabs button[aria-selected=true]{border-top-color:var(--tab-accent);color:var(--tab-accent)}
+.world-tabs button[aria-selected=true] b{opacity:1}
+.hero-experience .world-tabs button:hover{color:#eee9e3}
+.hero-experience .world-tabs button:focus-visible{outline:1px solid var(--tab-accent);outline-offset:5px}
+.world-hint{font:9px/1.4 Consolas,monospace;color:#a79bad;letter-spacing:.1em;text-align:right}
+@media(max-width:700px){.philosophy-v4{padding:4.5vh 6vw 4vh;gap:2vh}.world-photo-area{inset:0 0 34% 0}.world-photo-shade{background:linear-gradient(0deg,#0b0c0e 0%,#0b0c0e44 29%,transparent 70%)}.world-secondary{width:31%;height:35%;bottom:9%;right:3%}.world-diagram{width:22%;right:3%;top:3%}.world-image-index{display:none}.world-content{justify-content:flex-end;padding-bottom:1.5vh}.world-index{margin-bottom:1vh;font-size:10px}.world-title{font-size:min(19vw,11vh);letter-spacing:-.06em;margin-bottom:2vh}.world-copy{max-width:100%;min-height:14vh}.world-caption{font-size:18px;margin-bottom:8px}.world-description{font-size:14px;line-height:1.45}.world-footer{display:block}.world-tabs{width:100%;gap:12px}.hero-experience .world-tabs button{font-size:14px;gap:4px;padding:1.7vh 0}.world-tabs button span{font-size:8px}.world-tabs button b{font-size:12px}.world-hint{display:none}}
+@media(max-height:600px) and (min-width:701px){.philosophy-v4{gap:1vh;padding:3vh 5vw}.world-title{font-size:min(14vw,21vh)}.world-copy{max-width:35vw}.world-caption{font-size:17px}.world-description{font-size:13px}}
+.about-still .philosophy-v4{min-height:95svh}
+@media(prefers-reduced-motion:reduce){.world-diagram *{animation:none!important}.world-secondary img{transform:none}.world-tabs button{transition:none}}
+/* Specificity: the shared about-panel flex layout must not override this stage. */
+.about-panel.philosophy-v4{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.about-panel.philosophy-v4 .world-visual{height:100%;min-height:0;width:100%}
+.about-still .about-panel.philosophy-v4{height:95svh;min-height:95svh}
+.hero-experience .philosophy-v4 .world-tabs button[aria-selected=true]{color:var(--tab-accent)}
+@media(max-width:700px){.philosophy-v4 .world-title{font-size:min(16.5vw,11vh)}.philosophy-v4 .world-content{padding-bottom:1vh}}
+.about-panel.philosophy-v4{grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;box-sizing:border-box}
+.about-panel.philosophy-v4>.world-visual{grid-column:1;justify-self:stretch;min-width:0}
+.philosophy-v4 .world-title{max-width:100%}
+
+/* V5: preserve readable photo framing and eliminate boxed diagram treatment. */
+.world-photo-area{overflow:hidden}.world-diagram{background:transparent;backdrop-filter:none;filter:drop-shadow(0 2px 5px #000) drop-shadow(0 0 10px #000);padding:7px}.world-secondary{padding:1px}.world-state:nth-child(1) .world-primary{object-position:50% 38%}.world-state:nth-child(2) .world-primary{object-position:50% 53%}.world-state:nth-child(3) .world-primary{object-position:50% 44%}.world-tabs button{min-height:44px}.world-photo-frame{transform:translate3d(calc(var(--world-x)*.35),calc(var(--world-y)*.35),0) scale(1.018);transition:transform .22s ease-out}@media(prefers-reduced-motion:reduce){.world-photo-frame{transform:none;transition:none}}

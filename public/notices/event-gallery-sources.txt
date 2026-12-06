@@ -1,0 +1,35 @@
+Event gallery V2 — third-party source notices
+
+StudioDialect-WEBGLAnimation — Thakuma07
+https://github.com/Thakuma07/StudioDialect-WEBGLAnimation
+Commit: ed31c12d4c5840987cd905b3d579781fbaa0777d
+The repository README states MIT. Curved tile geometry and facing-based shader approach adapted from js/spiral.js and shaders/fragmentShader.glsl. No reference media or branding copied.
+
+Atmospheric Depth Gallery — Houmahani Kane / Codrops
+https://github.com/houmahani/codrops-depth-gallery
+Commit: 28190e0920df887f069524c3863db397af34c1c8
+MIT license; full original notice included in codrops-depth-gallery-license.txt.
+Atmospheric background fragment shader reused; palette, uniforms, and scroll velocity integration adapted for AWS SBG.
+
+Additional references inspected (no source files incorporated):
+https://github.com/cortiz2894/showcase-images
+https://github.com/codrops/ScrollSpiral
+
+MIT permission notice for StudioDialect adaptation (README identifies MIT; no separate copyright notice found):
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

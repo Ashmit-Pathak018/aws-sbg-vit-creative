@@ -1,0 +1,15 @@
+import {chromium} from 'playwright-core';
+import {mkdir} from 'node:fs/promises';
+await mkdir('screenshots',{recursive:true});
+const browser=await chromium.launch({channel:'msedge',headless:true,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,500))});
+await page.goto('http://127.0.0.1:4208/',{waitUntil:'domcontentloaded'});await page.locator('canvas').waitFor();
+await page.evaluate(()=>{window.stageLog=[];const el=document.querySelector('.loader-shell');new MutationObserver(()=>{window.stageLog.push([el.dataset.phase,Math.round(performance.now())])}).observe(el,{attributes:true,attributeFilter:['data-phase']})});
+await page.waitForFunction(()=>document.querySelector('.loader-shell').dataset.phase==='cloud',{},{timeout:15000});
+await page.locator('button').click({position:{x:720,y:450}});
+await page.waitForFunction(()=>document.querySelector('.loader-shell').dataset.phase==='landing',{},{timeout:15000});
+console.log('STAGES',JSON.stringify(await page.evaluate(()=>window.stageLog)));console.log('LANDING',await page.locator('h1').innerText(),'CANVAS',await page.locator('canvas').count());
+await page.screenshot({path:'screenshots/hello-there.png'});await page.keyboard.press('r');console.log('REPLAY',await page.locator('.loader-shell').getAttribute('data-phase'));
+const mobile=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});await mobile.goto('http://127.0.0.1:4208/');await mobile.locator('button').click();console.log('REDUCED',await mobile.locator('h1').innerText(),'SCROLL',await mobile.evaluate(()=>document.documentElement.scrollWidth-innerWidth));
+console.log('ERRORS',JSON.stringify(errors));await browser.close();

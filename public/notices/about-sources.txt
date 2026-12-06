@@ -1,0 +1,6 @@
+About Manifesto sources
+Codrops ImageExpansionTypography: https://github.com/codrops/ImageExpansionTypography commit 0d614791f94198bcab655762b26a3cb85da851f4 (MIT). Scroll-scrubbed image expansion concept, independently implemented using an SVG text mask. No assets copied.
+Antoine Wodniack Codrops-GSAP-Scroll: https://github.com/AntoineW/Codrops-GSAP-Scroll commit d57ac1dad7de3cc5f7f360538b9b34fcc9ece4b7 (MIT). Shared character transform-origin measurement adapted from src/js/script.js. Full licenses included.
+Existing concept posters reused as placeholders for future real club photos.
+
+V3: layered glyph echoes and shared-centre stagger were adapted conceptually from the already-attributed Antoine Wodniack implementation. Deterministic reversible motion and single masked HTML media surface are custom. No reference assets copied.

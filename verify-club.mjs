@@ -1,0 +1,11 @@
+import {chromium} from 'playwright-core';
+const browser=await chromium.launch({channel:'msedge',headless:true,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+await page.goto('http://127.0.0.1:4208/',{waitUntil:'domcontentloaded'});
+await page.waitForFunction(()=>document.querySelector('.loader-shell').dataset.phase==='cloud');
+await page.locator('button').click({position:{x:720,y:450}});
+await page.waitForFunction(()=>document.querySelector('.loader-shell').dataset.phase==='club',{}, {polling:'raf'});
+await page.screenshot({path:'screenshots/club-emblem.png',timeout:10000});
+await page.waitForFunction(()=>document.querySelector('.loader-shell').dataset.phase==='landing');
+console.log('LANDING',await page.locator('h1').innerText(),'ERRORS',JSON.stringify(errors));await browser.close();

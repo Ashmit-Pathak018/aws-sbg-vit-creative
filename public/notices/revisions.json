@@ -1,0 +1,30 @@
+{
+  "showcase-images": [
+    "cortiz2894/showcase-images",
+    "08717f843df948a1b3baeefb2676840da9c5e651"
+  ],
+  "codrops-depth-gallery": [
+    "houmahani/codrops-depth-gallery",
+    "28190e0920df887f069524c3863db397af34c1c8"
+  ],
+  "codrops-cinematic-scroll-animations": [
+    "JosephASG/codrops-cinematic-scroll-animations",
+    "7a56d1fdc12058e3a955348a7a9f3387a2bf57da"
+  ],
+  "react-bits": [
+    "DavidHDev/react-bits",
+    "5427a690fb5f489113f83cbfbde0f29e7f345e0c"
+  ],
+  "r3f-scroll-rig": [
+    "14islands/r3f-scroll-rig",
+    "123663599e4b31af56f1845a19132d17e6a9b81f"
+  ],
+  "drei": [
+    "pmndrs/drei",
+    "cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823"
+  ],
+  "morph-particles": [
+    "MisterPrada/morph-particles",
+    "4d53a76c0fbc7b8a7d5e4c0ee5dad0fa6db2b06a"
+  ]
+}

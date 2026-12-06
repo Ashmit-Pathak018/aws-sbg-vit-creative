@@ -1,0 +1,14 @@
+import {chromium} from 'playwright-core';
+import {mkdir} from 'node:fs/promises';
+await mkdir('screenshots',{recursive:true});
+const browser=await chromium.launch({channel:'msedge',headless:true,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,300))});
+await page.goto('http://127.0.0.1:4208/',{waitUntil:'domcontentloaded'});
+await page.locator('canvas').waitFor();await page.waitForTimeout(300);console.log('INITIAL',await page.locator('main').getAttribute('data-phase'));await page.screenshot({path:'screenshots/loader-01-scatter.png'});
+await page.waitForFunction(()=>document.querySelector('main').dataset.phase==='cloud',{},{timeout:15000});await page.screenshot({path:'screenshots/loader-02-cloud.png'});
+await page.locator('button').click({position:{x:720,y:450}});await page.waitForTimeout(140);await page.screenshot({path:'screenshots/loader-03-burst.png'});
+await page.waitForFunction(()=>document.querySelector('main').dataset.phase==='logo',{},{timeout:15000});await page.screenshot({path:'screenshots/loader-04-logo.png'});console.log('FINAL',await page.locator('main').getAttribute('data-phase'),'CANVAS',await page.locator('canvas').count(),'VISIBLE TEXT',await page.evaluate(()=>document.body.innerText),'SCROLL',await page.evaluate(()=>document.documentElement.scrollHeight-innerHeight));
+await page.locator('button').click();console.log('REPLAY',await page.locator('main').getAttribute('data-phase'));
+const mobile=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,reducedMotion:'reduce'});await mobile.goto('http://127.0.0.1:4208/',{waitUntil:'networkidle'});await mobile.locator('button').click();console.log('MOBILE',await mobile.locator('main').getAttribute('data-phase'),await mobile.evaluate(()=>document.documentElement.scrollWidth-innerWidth));await mobile.screenshot({path:'screenshots/loader-05-mobile.png'});
+console.log('ERRORS',JSON.stringify(errors));await browser.close();

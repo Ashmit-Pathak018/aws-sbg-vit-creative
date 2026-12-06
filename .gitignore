@@ -1,0 +1,28 @@
+# Dependencies and generated builds
+node_modules/
+dist/
+dist-review/
+.vite/
+coverage/
+# Local research, private media, and capture outputs
+_research/
+_demo/
+screenshots/
+club-review/
+*.webm
+*.mp4
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.npmrc
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

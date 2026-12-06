@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://showcase-images.vercel.app",
+    "status": 200,
+    "title": "Showcase Image Gallery",
+    "canvas": 1
+  },
+  {
+    "url": "https://tympanus.net/Tutorials/DepthGallery/",
+    "status": 403,
+    "title": "Just a moment...",
+    "canvas": 0
+  },
+  {
+    "url": "https://tympanus.net/Tutorials/Cinematic3DScroll/",
+    "status": 403,
+    "title": "Just a moment...",
+    "canvas": 0
+  },
+  {
+    "url": "https://reactbits.dev/components/circular-gallery",
+    "status": 200,
+    "title": "Circular Gallery — React Component | React Bits",
+    "canvas": 2
+  },
+  {
+    "url": "https://drei.pmnd.rs/",
+    "status": 200,
+    "title": "Staging / AccumulativeShadows - Docs ⋅ Storybook",
+    "canvas": 0
+  },
+  {
+    "url": "https://ibc8y7.csb.app/",
+    "status": 400,
+    "title": "CodeSandbox Preview",
+    "canvas": 0
+  },
+  {
+    "url": "https://threejs.org/examples/webgl_gpgpu_birds.html",
+    "status": 200,
+    "title": "three.js webgl - gpgpu - flocking",
+    "canvas": 4
+  }
+]
