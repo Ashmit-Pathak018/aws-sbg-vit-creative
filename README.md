@@ -42,7 +42,7 @@ Scrollbars are intentionally hidden while scrolling remains enabled. Keyboard co
 | src/BuilderPhilosophy.jsx | Interactive philosophy environments |
 | src/vendor/ | Attributed third-party integrations and assets |
 | public/notices/ | Source and license notices |
-| verify-*.mjs | Browser verification scripts (some are historical or require local review media) |
+| tests/verify-*.mjs | Browser verification scripts (some are historical or require local review media) |
 
 ## Media and content
 
@@ -57,3 +57,5 @@ See [public/notices](public/notices/) for complete source credits and license no
 ## Verification
 
 The current implementation was exercised in desktop and mobile-sized Edge viewports, including reduced motion, event selection, reverse scrolling and rapid philosophy switching. A production bundle-size warning remains; physical mobile and Safari testing are still recommended. No blanket open-source license is asserted for club-specific material.
+
+Run verification scripts from the repository root (with the site running on port 4208), for example `node tests/verify-about-v5.mjs`. Older scripts document historical versions and may need updates. Screenshot output stays in the ignored screenshots/ folder.
