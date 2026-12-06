@@ -187,9 +187,29 @@ function Gallery({events,progressRef,still,selectedRef,onActive,onSelect,drive,e
   {events.map((e,i)=><group key={i} rotation={[0,i*STEP,0]} position={[0,-i*PITCH,0]}><mesh frustumCulled={false} ref={el=>refs.current[i]=el} geometry={geometry} material={materials[i]} onPointerOver={e=>{e.stopPropagation();if(selectedRef.current!==null)return;hover.current=i;gl.domElement.style.cursor='pointer'}} onPointerOut={()=>{hover.current=-1;gl.domElement.style.cursor='grab'}} onClick={e=>{e.stopPropagation();if(selectedRef.current===null)onSelect(i)}}/></group>)}
  </group>
 }
+// Reduced motion renders on demand. The camera and uniforms still ease toward their targets,
+// so after any change (seek, selection, pointer, resize) keep drawing for a short settle window.
+function StillInvalidator({progressRef,selection}){
+ const {invalidate,gl,size}=useThree()
+ useEffect(()=>{
+  let frame,settle=60,last=''
+  const kick=()=>{settle=Math.max(settle,30)}
+  const el=gl.domElement;el.addEventListener('pointermove',kick);el.addEventListener('pointerdown',kick)
+  function tick(){
+   const sel=selection.current,sig=(progressRef.current.index||0)+'|'+sel.index+'|'+sel.amount
+   if(sig!==last){last=sig;settle=60}
+   if(settle>0){settle--;invalidate()}
+   frame=requestAnimationFrame(tick)
+  }
+  tick();return()=>{cancelAnimationFrame(frame);el.removeEventListener('pointermove',kick);el.removeEventListener('pointerdown',kick)}
+ },[invalidate,gl,size,progressRef,selection])
+ return null
+}
 export default function HelixScene(props){
  const drive=useRef({index:0,velocity:0})
- return <Canvas frameloop={props.rendering?"always":"demand"} className="genome-webgl" dpr={[1,1.5]} camera={{position:[0,0,12],fov:42,near:.1,far:80}} gl={{antialias:true,alpha:false,powerPreference:'high-performance'}} fallback={<div className="genome-fallback">{props.selected!==null?<img src={props.events[props.selected].image} alt={props.events[props.selected].title}/>: "3D rendering unavailable. Browse with arrow keys."}</div>}>
+ const live=props.rendering&&!props.still
+ return <Canvas frameloop={live?"always":"demand"} className="genome-webgl" dpr={[1,1.5]} camera={{position:[0,0,12],fov:42,near:.1,far:80}} gl={{antialias:true,alpha:false,powerPreference:'high-performance'}} fallback={<div className="genome-fallback">{props.selected!==null?<img src={props.events[props.selected].image} alt={props.events[props.selected].title}/>: "3D rendering unavailable. Browse with arrow keys."}</div>}>
+  {props.still&&props.rendering&&<StillInvalidator progressRef={props.progressRef} selection={props.selection}/>}
   <Atmosphere drive={drive} still={props.still}/><Suspense fallback={null}><Gallery {...props} drive={drive}/>{props.selected===null&&<EventTitle entranceRef={props.entranceRef} still={props.still}/>}</Suspense>
  </Canvas>
 }

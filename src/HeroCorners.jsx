@@ -44,10 +44,14 @@ export function Hologram({still,visible=true}){
   function draw(_,dt=16){
    if(!still)angle.current+=Math.min(dt,40)*.00038
    const a=angle.current,ca=Math.cos(a),sa=Math.sin(a),tilt=.42,ct=Math.cos(tilt),st=Math.sin(tilt)
-   function project(x,y,z){const X=x*ca+z*sa,Z=-x*sa+z*ca,Y=y*ct-Z*st;return [100+X*39,62-Y*39]}
-   const dest=shapes[target.current],k=blend.current.v
-   current.current=from.current.map((v,i)=>v.map((n,j)=>n+(dest[i][j]-n)*k))
-   current.current.forEach((v,i)=>{const el=lines.current[i];if(!el)return;const a=project(...v.slice(0,3)),b=project(...v.slice(3));el.setAttribute('x1',a[0]);el.setAttribute('y1',a[1]);el.setAttribute('x2',b[0]);el.setAttribute('y2',b[1])})
+   // Mutates the existing arrays in place: this runs on every ticker frame.
+   const px=(x,z)=>100+(x*ca+z*sa)*39,py=(x,y,z)=>62-(y*ct-(-x*sa+z*ca)*st)*39
+   const dest=shapes[target.current],k=blend.current.v,cur=current.current,src=from.current
+   for(let i=0;i<cur.length;i++){
+    const v=cur[i],f=src[i],d=dest[i];for(let j=0;j<6;j++)v[j]=f[j]+(d[j]-f[j])*k
+    const el=lines.current[i];if(!el)continue
+    el.setAttribute('x1',px(v[0],v[2]));el.setAttribute('y1',py(v[0],v[1],v[2]));el.setAttribute('x2',px(v[3],v[5]));el.setAttribute('y2',py(v[3],v[4],v[5]))
+   }
   }
   if(!visible)return;draw(0,0);if(!still)gsap.ticker.add(draw)
   return()=>gsap.ticker.remove(draw)

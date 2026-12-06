@@ -16,7 +16,7 @@ export default function Field({settings:s,variant,transport,still,report}){
   return Object.fromEntries(Object.entries(values).map(([key,value])=>[key,{value}]))
  },[])
  const {gl,scene,camera,size,setDpr}=useThree()
- const meter=useRef({elapsed:0,frames:0,slow:0,fast:0}),rig=useRef(),effects=useRef()
+ const meter=useRef({elapsed:0,frames:0,slow:0,fast:0,warm:0}),rig=useRef(),effects=useRef(),inks=useRef({light:null,dark:null})
  useEffect(()=>()=>geometry.dispose(),[geometry])
  useEffect(()=>{
    const chain=new EffectComposer(gl),base=new RenderPass(scene,camera)
@@ -36,19 +36,20 @@ export default function Field({settings:s,variant,transport,still,report}){
    camera.position.y=MathUtils.damp(camera.position.y,pointerY*.19,4,dt)
    camera.position.z=MathUtils.damp(camera.position.z,s.camera-.42*active.progress,5,dt)
    camera.lookAt(0,0,0)
-   u.age.value=(performance.now()-active.start)/1000;u.travel.value=active.progress;u.still.value=Number(still);u.turbulence.value=s.turbulence;u.noisePower.value=s.noise;u.sizePx.value=s.size*dpr*(mobile?.85:1);u.zoom.value=7.5;u.burst.value=s.burst;u.density.value=s.density;u.attraction.value=s.attraction;u.variant.value=variant;u.extent.value.set(s.width,s.height,s.depth);u.lightInk.value.set(s.color);u.darkInk.value.set(s.shadow)
+   u.age.value=(performance.now()-active.start)/1000;u.travel.value=active.progress;u.still.value=Number(still);u.turbulence.value=s.turbulence;u.noisePower.value=s.noise;u.sizePx.value=s.size*dpr*(mobile?.85:1);u.zoom.value=7.5;u.burst.value=s.burst;u.density.value=s.density;u.attraction.value=s.attraction;u.variant.value=variant;u.extent.value.set(s.width,s.height,s.depth);if(inks.current.light!==s.color){inks.current.light=s.color;u.lightInk.value.set(s.color)}if(inks.current.dark!==s.shadow){inks.current.dark=s.shadow;u.darkInk.value.set(s.shadow)}
    const halfX=width/(2*scale),halfY=halfX*size.height/size.width
    u.origin.value.set(active.impact.x*halfX,active.impact.y*halfY,0)
    u.pointer.value.set(s.mouse&&active.over?pointerX*halfX:90,s.mouse&&active.over?pointerY*halfY:90)
    u.story.value=still?0:active.scroll;u.introMode.value=s.loader?1:0;u.sequenceMode.value=s.sequence?1:0;u.clubMorph.value=active.clubMorph||0;u.portraitMode.value=s.portrait?1:0;u.portraitScale.value=1+.43*(1-MathUtils.smoothstep(size.width/size.height,.6,1.05));u.viewportExtent.value.set(halfX,halfY)
-   const meterState=meter.current;meterState.frames++;meterState.elapsed+=dt
-   if(meterState.elapsed>=1){
+   // Skip the first second (shader compile, texture upload) so start-up hitches do not lower the DPR.
+   const meterState=meter.current;if(meterState.warm<1){meterState.warm+=dt}else{meterState.frames++;meterState.elapsed+=dt}
+   if(!still&&meterState.elapsed>=1){
     const fps=Math.round(meterState.frames/meterState.elapsed)
     report(fps,dpr)
     meterState.slow=fps<34?meterState.slow+1:0;meterState.fast=fps>55?meterState.fast+1:0
     let next=dpr
     if(meterState.slow>=2)next=Math.max(.75,dpr-.25)
-    else if(meterState.fast>=6)next=Math.min(mobile?1.35:1.65,devicePixelRatio,dpr+.15)
+    else if(meterState.fast>=6)next=Math.min(mobile?1.35:1.5,devicePixelRatio,dpr+.15)
     if(next!==dpr){setDpr(next);effects.current?.chain.setPixelRatio(next);meterState.fast=0;meterState.slow=0}
     meterState.frames=0;meterState.elapsed=0
    }

@@ -9,6 +9,9 @@ class SceneBoundary extends React.Component{
  render(){return this.state.failed||!hasWebGL()?this.props.fallback:this.props.children}
 }
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
+// Posters stay selectable until the outro has converged them this far. A click during the
+// outro first scrolls back to the end of the gallery, then opens once the cards have settled.
+export const OUTRO_SELECT_LIMIT=.6
 export default function EventWorld({events,rendering,still,progressRef,onSeek,entranceRef}){
  const root=useRef(),detail=useRef(),back=useRef(),openButton=useRef(),timeline=useRef(),lock=useRef(null),drag=useRef(null),suppress=useRef(false),selectedRef=useRef(null),activeRef=useRef(0),selection=useRef({amount:0,index:null,scrollIndex:0}),[active,setActive]=useState(0),[selected,setSelected]=useState(null)
  const [failed,setFailed]=useState(()=>!hasWebGL())
@@ -30,8 +33,20 @@ export default function EventWorld({events,rendering,still,progressRef,onSeek,en
   const l=lock.current;if(!l)return
   l.host.style.overflowY=l.overflow;l.host.scrollTop=l.top;l.host.removeEventListener('wheel',l.guard);l.host.removeEventListener('touchmove',l.guard);lock.current=null
  }
+ const pendingOpen=useRef(0)
+ useEffect(()=>()=>cancelAnimationFrame(pendingOpen.current),[])
  function open(i){
-  if(suppress.current||selectedRef.current!==null||(!still&&(progressRef.current.outro||0)>.005)||(!still&&(entranceRef?.current??1)<.999))return
+  if(suppress.current||selectedRef.current!==null||(!still&&(entranceRef?.current??1)<.999))return
+  cancelAnimationFrame(pendingOpen.current)
+  const outro=still?0:progressRef.current.outro||0
+  if(outro>.005){
+   if(outro>=OUTRO_SELECT_LIMIT)return
+   // Aim slightly inside the gallery so the scrubbed outro reaches zero instead of easing toward it.
+   onSeek(events.length-1.1)
+   const started=performance.now()
+   const wait=()=>{if((progressRef.current.outro||0)<=.005)open(i);else if(performance.now()-started<3000)pendingOpen.current=requestAnimationFrame(wait)}
+   pendingOpen.current=requestAnimationFrame(wait);return
+  }
   const host=root.current.closest('.loader-shell')
   if(host){const guard=e=>{if(!detail.current?.contains(e.target))e.preventDefault()};lock.current={host,top:host.scrollTop,overflow:host.style.overflowY,guard};host.style.overflowY='hidden';host.addEventListener('wheel',guard,{passive:false});host.addEventListener('touchmove',guard,{passive:false})}
   selectedRef.current=i;selection.current.index=i;selection.current.scrollIndex=progressRef.current.index||0;selection.current.amount=0;setSelected(i)
