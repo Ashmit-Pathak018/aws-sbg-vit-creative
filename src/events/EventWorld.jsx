@@ -1,6 +1,6 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react'
 import gsap from 'gsap'
-import HelixScene from './HelixScene'
+import RotundaScene,{eventToScroll,scrollToEvent} from './RotundaScene'
 import {hasWebGL} from '../webgl'
 class SceneBoundary extends React.Component{
  state={failed:false}
@@ -18,12 +18,15 @@ export default function EventWorld({events,rendering,still,progressRef,onSeek,en
  const chrome=useRef()
  useLayoutEffect(()=>{if(chrome.current)chrome.current.inert=selected!==null},[selected])
  const seek=i=>{if(selectedRef.current!==null)return;const n=clamp(i,0,events.length-1);if(still){progressRef.current.index=n;updateActive(Math.round(n))}else onSeek(n)}
+ // Keyboard steps move one event at a time. The scroll index also covers the fall into the rotunda,
+ // so an event number is converted to its place on the scroll (in reduced motion they are the same).
+ const seekEvent=i=>seek(still?i:eventToScroll(clamp(i,0,events.length-1),events.length))
  const updateActive=i=>{activeRef.current=i;setActive(i)}
  useEffect(()=>{
   if(!failed||still||!rendering)return
   let frame
   function sync(){
-    const next=Math.round(progressRef.current.index||0)
+    const next=Math.round(scrollToEvent(progressRef.current.index||0,events.length))
     if(selectedRef.current===null&&next!==activeRef.current)updateActive(next)
     frame=requestAnimationFrame(sync)
   }
@@ -75,9 +78,9 @@ export default function EventWorld({events,rendering,still,progressRef,onSeek,en
   const handler=e=>{if(e.key==='Escape'&&selectedRef.current!==null){e.preventDefault();close()}}
   window.addEventListener('keydown',handler);return()=>{window.removeEventListener('keydown',handler)}
  },[still])
- return <section ref={root} id="events" className={'genome-scene genome-v2 genome-v33 genome-v34 '+(selected!==null?'event-is-open':'')} aria-label="Events archive" tabIndex={0} aria-describedby="genome-keyboard-help" onKeyDown={e=>{if(selectedRef.current!==null)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();seek(activeRef.current+(e.key==="ArrowRight"?1:-1))}}}>
+ return <section ref={root} id="events" className={'genome-scene genome-v2 genome-v33 genome-v34 '+(selected!==null?'event-is-open':'')} aria-label="Events archive" tabIndex={0} aria-describedby="genome-keyboard-help" onKeyDown={e=>{if(selectedRef.current!==null)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();seekEvent(activeRef.current+(e.key==="ArrowRight"?1:-1))}}}>
   <div className="genome-visual" onPointerDown={e=>{if(e.button!==0||selectedRef.current!==null)return;drag.current={x:e.clientX,y:e.clientY,start:progressRef.current.index||0};suppress.current=false}} onPointerMove={e=>{if(!drag.current||selectedRef.current!==null)return;const dx=e.clientX-drag.current.x,dy=e.clientY-drag.current.y;if(Math.abs(dx)+Math.abs(dy)>12){suppress.current=true;seek(drag.current.start-(dy+dx*.6)/190)}}} onPointerUp={()=>{drag.current=null;requestAnimationFrame(()=>{suppress.current=false})}} onPointerCancel={()=>{drag.current=null;suppress.current=false}} onPointerLeave={()=>{drag.current=null}}>
-   <SceneBoundary onFailure={()=>setFailed(true)} fallback={<button type="button" className="event-flat-poster" aria-label={'Open '+events[active].title} onClick={()=>open(active)}><img src={events[selected??active].image} alt={events[selected??active].title}/></button>}><HelixScene rendering={rendering} events={events} progressRef={progressRef} still={still} selectedRef={selectedRef} selection={selection} selected={selected} onActive={updateActive} onSelect={open} entranceRef={entranceRef}/></SceneBoundary>
+   <SceneBoundary onFailure={()=>setFailed(true)} fallback={<button type="button" className="event-flat-poster" aria-label={'Open '+events[active].title} onClick={()=>open(active)}><img src={events[selected??active].image} alt={events[selected??active].title}/></button>}><RotundaScene rendering={rendering} events={events} progressRef={progressRef} still={still} selectedRef={selectedRef} selection={selection} selected={selected} onActive={updateActive} onSelect={open} entranceRef={entranceRef}/></SceneBoundary>
   </div>
   <div className="genome-browse-chrome" ref={chrome}>
    <header className="genome-top"><div><span>01 / THE ARCHIVE</span><h2 className="genome-docked-title">EVENTS<span>.</span></h2></div><span className="genome-archive-id">AWS SBG<br/>VIT VELLORE</span></header>

@@ -15,7 +15,8 @@ export default defineConfig({
  build:{
   // three.js is a single ~700 kB module and cannot be split further.
   chunkSizeWarningLimit:800,
-  rollupOptions:{output:{manualChunks(id){
+  // Two pages: the main experience and the standalone Team page.
+  rollupOptions:{input:{main:'index.html',team:'team.html'},output:{manualChunks(id){
    for(const [name,pattern] of vendorChunks)if(pattern.test(id))return name
    // The 42k-point portrait mask data is only needed by the intro renderer.
    if(/[\\/]src[\\/]rd[\\/]portrait-data\.js$/.test(id))return 'portrait-data'
