@@ -58,4 +58,4 @@ Before substantial visual changes, capture a baseline. Build, run the actual sit
 
 ## Git workflow
 
-Keep changes focused, review diffs, and document meaningful behavior changes. Do not overwrite unrelated user work or force-push. Commit or push only when requested or explicitly authorized. Keep the repository private unless its owner requests otherwise. Record blockers and incomplete checks in the final report.
+Follow [CONTRIBUTING.md](CONTRIBUTING.md): use a dedicated branch, test, open a PR, and obtain maintainer approval before merging into main. Never push directly to main. Keep changes focused, review diffs, and document meaningful behavior changes. Do not overwrite unrelated user work or force-push. Commit or push only when requested or explicitly authorized. Keep the repository private unless its owner requests otherwise. Record blockers and incomplete checks in the final report.

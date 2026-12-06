@@ -59,3 +59,13 @@ See [public/notices](public/notices/) for complete source credits and license no
 The current implementation was exercised in desktop and mobile-sized Edge viewports, including reduced motion, event selection, reverse scrolling and rapid philosophy switching. A production bundle-size warning remains; physical mobile and Safari testing are still recommended. No blanket open-source license is asserted for club-specific material.
 
 Run verification scripts from the repository root (with the site running on port 4208), for example `node tests/verify-about-v5.mjs`. Older scripts document historical versions and may need updates. Screenshot output stays in the ignored screenshots/ folder.
+
+## Developer handbook
+
+- [Contributing](CONTRIBUTING.md) - branch, test, PR, review and merge.
+- [Architecture](docs/ARCHITECTURE.md) - rendering and shared scroll system.
+- [Design](docs/DESIGN.md) - creative and interaction principles.
+- [Attributions](docs/ATTRIBUTIONS.md) - source credits and licensing.
+- [Roadmap](docs/ROADMAP.md) - progress and future work.
+- [Changelog](CHANGELOG.md) - development history.
+- [Agent guidance](AGENTS.md) - coding agent instructions.
