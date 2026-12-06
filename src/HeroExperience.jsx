@@ -3,6 +3,9 @@ import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import EventGenome from './EventGenome'
 import {OUTRO_SELECT_LIMIT} from './events/EventWorld'
+// Share of the hero exit spent flying the emblem's four pieces off the screen edges.
+// Events only starts opening after that, so the two never overlap.
+const EMBLEM_FLY_END=.6
 import AboutManifesto from './AboutManifesto'
 gsap.registerPlugin(ScrollTrigger)
 import SolidClubLogo from './SolidClubLogo'
@@ -39,7 +42,7 @@ export default function HeroExperience({still,transition,Boundary}){
   function measure(){const travel=stage.current.offsetHeight-host.clientHeight,about=4.2*pin.offsetHeight;dims.travel=travel;dims.about=Math.max(1,about);dims.distance=Math.max(1,travel-about)}
   measure()
   function render(){
-   const distance=dims.distance,position=clock.p*dims.travel,p=clamp(position/distance),a=clamp((position-distance)/dims.about),exit=clamp(p/.34),enter=clamp((exit-.24)/.76),outro=clamp(a/.12)
+   const distance=dims.distance,position=clock.p*dims.travel,p=clamp(position/distance),a=clamp((position-distance)/dims.about),exit=clamp(p/.34),enter=clamp((exit-EMBLEM_FLY_END)/(1-EMBLEM_FLY_END)),outro=clamp(a/.12)
    const visibleHero=exit<.999,visibleEvents=enter>.005&&a<.22
    if(visibleHero!==previousHero||visibleEvents!==previousEvents){previousHero=visibleHero;previousEvents=visibleEvents;setLayers({hero:visibleHero,events:visibleEvents})}
    motion.current.scroll=exit;entrance.current=enter;genome.current.index=clamp((p-.34)/.66)*5;genome.current.outro=outro;scene.style.setProperty('--archive-outro',outro)
@@ -71,7 +74,7 @@ export default function HeroExperience({still,transition,Boundary}){
    </nav>
   </div>
   <div ref={title} className="hero-title-motion"><OrbitalTitle active={!still && layers.hero && onScreen}/></div>
-  <Boundary fallback={fallback}><SolidClubLogo active={layers.hero&&onScreen} still={still} motion={motion}/></Boundary>
+  <Boundary fallback={fallback}><SolidClubLogo active={layers.hero&&onScreen} still={still} motion={motion} flyEnd={EMBLEM_FLY_END}/></Boundary>
   <div className="hero-logo-target" aria-hidden="true" onPointerEnter={e=>{if(e.pointerType!=='touch')motion.current.hover=1}} onPointerLeave={()=>{motion.current.hover=0}}/>
   <VerticalRail side="left" phrases={["STUDENT-LED","CLOUD-POWERED"]} still={still}/>
   <VerticalRail side="right" phrases={["LEARN","BUILD","CONNECT"]} still={still}/>
