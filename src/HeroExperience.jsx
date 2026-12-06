@@ -74,7 +74,7 @@ export default function HeroExperience({still,transition,Boundary}){
    <div className="campus-lockup" aria-label="AWS Student Builder Group at Vellore Institute of Technology"><img className="campus-club" src={club} alt="AWS SBG"/><span className="campus-cross" aria-hidden="true"/><img className="campus-vit" src="/vit-crest.png" alt="VIT crest"/></div>
    <button className="hero-menu-toggle" aria-expanded={menu} aria-controls="hero-navigation" onClick={()=>setMenu(v=>!v)}>{menu?'CLOSE':'MENU'} <span>{menu?'×':'+'}</span></button>
    <nav id="hero-navigation" className={'hero-nav '+(menu?'menu-open':'')} aria-label="Main navigation">
-    <a href="#about" onClick={go('about')}><Roll>About</Roll></a><a href="#events" onClick={go('events')}><Roll>Events</Roll></a><a href="#board" onClick={go('board')}><Roll>Team</Roll></a><a href="#community" onClick={go('community')}><Roll>Community</Roll></a>
+    <a href="#about" onClick={go('about')}><Roll>About</Roll></a><a href="#events" onClick={go('events')}><Roll>Events</Roll></a><a href="#board" onClick={go('board')}><Roll>Team</Roll></a><a href="/gallery.html"><Roll>Gallery</Roll></a><a href="#community" onClick={go('community')}><Roll>Community</Roll></a>
     <Magnetic href="#community" onClick={go('community')} still={still} extra="nav-cta">Join us</Magnetic>
    </nav>
   </div>
