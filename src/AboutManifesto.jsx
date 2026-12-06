@@ -1,19 +1,17 @@
 import React,{useLayoutEffect,useRef} from 'react'
 import gsap from 'gsap'
 import BuilderPhilosophy from './BuilderPhilosophy'
-import {events} from './EventGenome'
 import './about-manifesto.css'
 
-const review=import.meta.env.MODE==='club-review'
 const photoTiles=[
- {title:'Club team',image:'/club-review/team.webp'},
- {title:'Workshop speaker',image:'/club-review/speaker.webp'},
- {title:'HackQuest',image:'/club-review/hackquest-team.webp'},
- {title:'HackQuest venue',image:'/club-review/hackquest-hall.webp'},
- {title:'AWS 106 bootcamp',image:'/club-review/bootcamp.webp'},
- {title:"Quanta ’26",image:'/club-review/quanta.webp',video:'/club-review/quanta.mp4'}
+ {title:'Club team',image:'/about-media/team.webp'},
+ {title:'Workshop speaker',image:'/about-media/speaker.webp'},
+ {title:'HackQuest',image:'/about-media/hackquest-team.webp'},
+ {title:'HackQuest venue',image:'/about-media/hackquest-hall.webp'},
+ {title:'AWS 106 bootcamp',image:'/about-media/bootcamp.webp'},
+ {title:"Quanta ’26",image:'/about-media/quanta.webp',video:'/about-media/quanta.mp4'}
 ]
-const montage=review?photoTiles:events
+const montage=photoTiles
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x))
 const ramp=(p,a,b)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)}
 const mix=(a,b,t)=>a+(b-a)*t
@@ -27,10 +25,10 @@ function MediaPortal({clip,still}){
    </mask>
   </defs></svg>
   <div className="about-portal-surface">
-   <div className={"about-montage-full "+(review?"about-real-media":"")}>{montage.map((e,i)=><div key={e.title} className="about-media-tile" style={{'--tile-i':i}}><img src={e.image} alt=""/>{e.video&&!still&&<video ref={clip} src={e.video} poster={e.image} muted loop playsInline preload="none" aria-hidden="true"/>}</div>)}</div>
+   <div className="about-montage-full about-real-media">{montage.map((e,i)=><div key={e.title} className="about-media-tile" style={{'--tile-i':i}}><img src={e.image} alt=""/>{e.video&&!still&&<video ref={clip} src={e.video} poster={e.image} muted loop playsInline preload="none" aria-hidden="true"/>}</div>)}</div>
    <div className="portal-tone"/>
   </div>
-  <div className="about-window-label"><span>FROM CURIOSITY TO CREATION</span><strong>Ideas in motion.</strong><small>{review?'AWS SBG / VIT VELLORE — real club moments':'Concept imagery / replaceable with club photography'}</small></div>
+  <div className="about-window-label"><span>FROM CURIOSITY TO CREATION</span><strong>Ideas in motion.</strong><small>AWS SBG / VIT VELLORE — real club moments</small></div>
  </div>
 }
 export default function AboutManifesto({still,api}){
@@ -112,7 +110,7 @@ export default function AboutManifesto({still,api}){
    <div className="statement-aside"><span>STUDENT-LED. CLOUD-POWERED.</span><span>Ideas into reality <b>↘</b></span></div>
   </div>
   <MediaPortal clip={clip} still={still}/>
-  <BuilderPhilosophy still={still} montage={montage} review={review}/>
+  <BuilderPhilosophy still={still} montage={montage} review={true}/>
   <div className="about-identity about-panel">
    <div className="statement-kicker"><span>02 / OUR IDENTITY</span><span>AWS SBG × VIT VELLORE</span></div>
    <h2 aria-label="Built by students. For the builders of tomorrow."><span className="about-word"><Letters word="Built by students."/></span><span className="about-word"><Letters word="For the builders"/></span><span className="about-word"><Letters word="of tomorrow."/></span></h2>
